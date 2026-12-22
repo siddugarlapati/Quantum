@@ -23,7 +23,7 @@ export default function AuditTable({ rows }: { rows: Row[] }) {
           <tr>
             <th>Model Name</th>
             <th>Status</th>
-            <th>Bias Score</th>
+            <th>Synthetic Bias Score</th>
             <th className="text-right">Actions</th>
           </tr>
         </thead>

@@ -1,69 +1,22 @@
-# React + TypeScript + Vite
+# Quantum Audit — AI governance interface demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React/TypeScript portfolio prototype for a model-audit workflow. It uses synthetic reports, local SHA-256 file hashing, a mock audit history and illustrative charts. It is **not** an actual AI fairness test, quantum encryption system, security certificate or compliance product.
 
-Currently, two official plugins are available:
+## Run and verify
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Node 22.13+ recommended.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm test
+npm run build
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Tests verify SHA-256 against a known vector, local size limits, deterministic mock scores and lookup behavior. Real uploaded file content is never sent to a backend. Optional sample files are limited to 10 MiB; use only non-sensitive examples. Reports remain in memory and are lost on refresh. No external API, API key or model server is required.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## GitHub Pages
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The Vite build uses relative asset paths and hash-based routes, so it can be hosted on a static project site without server rewrite rules. Enable GitHub Actions as the Pages source under repository Settings → Pages, then run the **Deploy Quantum demo** workflow from main. Only the built dist directory is published; the actual public URL is confirmed after a successful deployment.
+
+A real audit service would require a secure backend, authenticated users, defined evaluation datasets, independently measured metrics, and cryptographic signing and verification. These are explicitly outside the demo's scope.

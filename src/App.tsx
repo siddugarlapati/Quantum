@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Suspense, lazy } from 'react'
 import './index.css'
@@ -17,9 +17,10 @@ const queryClient = new QueryClient()
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <HashRouter>
         <div className="app">
           <Navbar />
+          <aside className="demo-notice" role="note">Portfolio demonstration • All audit results, scores and certificates are synthetic; no real model audit or quantum processing is performed.</aside>
           <main>
             <Suspense fallback={<div className="container section">Loading...</div>}>
               <Routes>
@@ -34,7 +35,7 @@ function App() {
           </main>
           <Footer />
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </QueryClientProvider>
   )
 }
