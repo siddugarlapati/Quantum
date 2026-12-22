@@ -133,3 +133,6 @@ tbody tr:hover { background:#f8fafc; }
 .footer-links { display:flex; align-items:center; gap:16px; }
 .footer-links a { color:#475569; }
 .footer-links a:hover { color:#0f172a; }
+
+.demo-notice { padding: 12px 24px; background: #fef3c7; color: #78350f; font-size: 14px; text-align: center; }
+@media (max-width: 760px) { .header-inner { flex-wrap: wrap; gap: 12px; } .nav { flex-wrap: wrap; gap: 12px; } .container { padding: 0 16px; } }

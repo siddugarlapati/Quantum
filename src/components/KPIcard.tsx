@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 export default function KPIcard({ title, value, icon, subtitle }: { title: string; value: string | number; icon?: ReactNode; subtitle?: string }) {
   return (

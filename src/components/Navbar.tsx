@@ -10,12 +10,12 @@ export default function Navbar() {
         </Link>
         <nav className="nav">
           <NavLink to="/" className={({isActive}) => isActive ? 'active' : ''}>Home</NavLink>
-          <NavLink to="/submit" className={({isActive}) => isActive ? 'active' : ''}>Submit Audit</NavLink>
+          <NavLink to="/submit" className={({isActive}) => isActive ? 'active' : ''}>Run Demo</NavLink>
           <NavLink to="/dashboard" className={({isActive}) => isActive ? 'active' : ''}>Dashboard</NavLink>
           <NavLink to="/models" className={({isActive}) => isActive ? 'active' : ''}>Model Explorer</NavLink>
         </nav>
         <Link to="/submit" className="btn btn-primary">
-          Start Audit
+          Start Demo
         </Link>
       </div>
     </header>

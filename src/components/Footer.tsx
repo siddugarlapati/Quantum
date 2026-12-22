@@ -3,11 +3,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <p>© {new Date().getFullYear()} Quantum Audit. All rights reserved.</p>
-        <div className="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">Contact</a>
-        </div>
+        <a href="https://github.com/siddugarlapati/Quantum">View source on GitHub</a>
       </div>
     </footer>
   )
